@@ -9,7 +9,6 @@ export function Level() {
     const rigidBody = useRef<RapierRigidBody>(null)
     const setTriggerJump = useGameStore((state: any) => state.setTriggerJump)
     const setTilt = useGameStore((state: any) => state.setTilt)
-    const status = useGameStore((state: any) => state.status)
 
     const isDragging = useRef(false)
     const targetTilt = useRef({ x: 0, z: 0 })
@@ -46,7 +45,7 @@ export function Level() {
             touchStartTime.current = Date.now()
         }
 
-        const handleTouchEnd = (e: TouchEvent) => {
+        const handleTouchEnd = () => {
             isDragging.current = false
 
             // Detect Tap (short duration, little movement)

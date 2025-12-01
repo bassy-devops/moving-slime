@@ -61,7 +61,6 @@ function Face() {
 
 export function Slime() {
     const rigidBody = useRef<RapierRigidBody>(null)
-    const meshRef = useRef<THREE.Mesh>(null)
     const visualRef = useRef<THREE.Group>(null)
 
     // Use individual selectors to avoid object creation and shallow comparison issues
@@ -87,7 +86,7 @@ export function Slime() {
         }
     }, [triggerJump, status])
 
-    useFrame((state, delta) => {
+    useFrame((state) => {
         if (!rigidBody.current) return
 
         // Read tilt transiently to avoid re-renders

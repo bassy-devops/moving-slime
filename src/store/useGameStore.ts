@@ -5,6 +5,7 @@ type GameStatus = 'playing' | 'won' | 'lost'
 interface GameState {
     tiltX: number
     tiltZ: number
+    status: GameStatus
     startTime: number
     endTime: number | null
     triggerJump: number // Timestamp of last jump trigger
